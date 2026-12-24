@@ -84,7 +84,7 @@ object DocumentParser {
         if (normalized.isEmpty()) return listOf("Bu dosyada okunabilir metin bulunamadı.")
 
         val target = charsPerPage.coerceIn(350, 2200)
-        val paragraphs = normalized.split(Regex("\n\s*\n"))
+        val paragraphs = normalized.split(Regex("\n\\s*\n"))
         val pages = mutableListOf<String>()
         val current = StringBuilder()
 
@@ -222,7 +222,7 @@ object DocumentParser {
         return html
             .replace(Regex("(?is)<script.*?>.*?</script>"), "")
             .replace(Regex("(?is)<style.*?>.*?</style>"), "")
-            .replace(Regex("(?i)<(br|hr)\s*/?>"), "\n")
+            .replace(Regex("(?i)<(br|hr)\\s*/?>"), "\n")
             .replace(Regex("(?i)</(p|div|h1|h2|h3|h4|li|blockquote)>"), "\n\n")
             .replace(Regex("<[^>]+>"), "")
             .replace("&nbsp;", " ")
